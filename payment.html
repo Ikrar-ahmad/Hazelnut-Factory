@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Payment | The Hazelnut Factory</title>
+  <style>
+    body { font-family: Poppins; background:#0e0e0e; color:white; text-align:center; padding:60px; }
+    .box { background:#181818; margin:auto; width:400px; padding:35px; border-radius:15px; box-shadow:0 0 18px rgba(255,180,0,.4); }
+    img { width:250px; margin:18px 0; }
+    button { margin-top:25px; padding:14px 25px; font-size:20px; background:#ffb92a; border:none; border-radius:10px; cursor:pointer; }
+    a { color:white; margin-top:15px; display:block; }
+  </style>
+</head>
+<body>
+
+  <h1>Complete Payment</h1>
+  <div class="box">
+    <h2>Scan & Pay</h2>
+    <img src="images/qr.png">
+    <h3>Total: ₹ <span id="amount"></span></h3>
+    <button onclick="confirmPayment()">I've Paid</button>
+    <a href="index.html">← Back</a>
+  </div>
+
+<script>
+  const price = sessionStorage.getItem("finalAmount");
+  document.getElementById("amount").innerText = price;
+
+  function confirmPayment(){
+    localStorage.setItem("orderPaid", "yes");
+    alert("Payment Successful! Order received 😍");
+    window.location.href = "index.html";
+  }
+</script>
+</body>
+</html>

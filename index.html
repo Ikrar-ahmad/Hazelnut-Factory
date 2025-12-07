@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Hazelnut Factory</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ring"></div>
+  <p>Cooking your experience...</p>
+</div>
+
+<!-- POPUP -->
+<div id="popup">🛍 Item Added to Cart</div>
+
+<header>
+  <nav class="navbar">
+    <h2 class="logo">Hazelnut Factory</h2>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#" id="cart-btn">🛒 <span id="cart-count">0</span></a></li>
+    </ul>
+    <button id="theme-toggle">🌙</button>
+  </nav>
+
+  <!-- SLIDER -->
+  <div class="slider">
+    <img src="images/pizza-5275191_1280.jpg" />
+    <img src="images/healthy-7213383_1280.jpg" />
+    <img src="images/sushi-8113165_1280.jpg" />
+    <img src="images/wine-7046276_1280.jpg" />
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <h1>Premium Luxury Dining Experience</h1>
+    <p>Enjoy world-class dishes, drinks & desserts.</p>
+    <a href="#menu" class="btn">Order Now</a>
+  </section>
+</header>
+
+<!-- MENU -->
+<section id="menu" class="menu-section">
+  <h2 class="section-title">Our Signature Collection</h2>
+  <div class="filters">
+    <button onclick="filterMenu('all')" class="f-btn active">All</button>
+    <button onclick="filterMenu('veg')" class="f-btn">Veg</button>
+    <button onclick="filterMenu('nonveg')" class="f-btn">Non-Veg</button>
+    <button onclick="filterMenu('drink')" class="f-btn">Drinks</button>
+  </div>
+  <div class="menu-container" id="menu-container"></div>
+</section>
+
+<!-- CART PANEL -->
+<div class="cart-panel" id="cart-panel">
+  <h3>Your Cart</h3>
+  <ul id="cart-items"></ul>
+  <div class="cart-total">Total: ₹ <span id="total-price">0</span></div>
+  <button class="checkout-btn" onclick="checkout()">Proceed Checkout</button>
+</div>
+
+<!-- CHECKOUT PAGE -->
+<div id="checkout-page">
+  <h2>Order Summary</h2>
+  <ul id="summary-list"></ul>
+  <h3>Total: ₹ <span id="summary-price">0</span></h3>
+  <button class="btn" onclick="goToPayment()">Proceed to Payment</button>
+  <button class="btn" onclick="sendWhatsapp()">Order on WhatsApp</button>
+  <button class="btn" onclick="backToMenu()">Back to Menu</button>
+</div>
+
+<!-- ⭐ LIVE CUSTOMER COUNTER -->
+<section class="counter-section">
+  <h2>Foodies Served Today</h2>
+  <div class="counter" id="live-counter">0</div>
+</section>
+
+<!-- ⭐ CHEF PROFILE -->
+<section class="chef-section">
+  <h2>Meet Our Culinary Genius</h2>
+  <div class="chef-card">
+    <img src="images/chef.png" alt="Chef">
+    <h3>Chef Alexander Royal</h3>
+    <p>25+ Years of experience in Italian, Japanese & Continental cuisine.</p>
+  </div>
+</section>
+
+<!-- ⭐ REVIEWS -->
+<section class="review-section">
+  <h2>Customer Love</h2>
+  <div class="reviews">
+    <div class="review">⭐⭐⭐⭐⭐<p>"Best dining experience ever!"</p><span>- Roshni Verma</span></div>
+    <div class="review">⭐⭐⭐⭐⭐<p>"Delicious menu + perfect ambiance!"</p><span>- Karan Malhotra</span></div>
+    <div class="review">⭐⭐⭐⭐⭐<p>"Pizza & sushi combo is legendary!"</p><span>- Aryan Shah</span></div>
+  </div>
+</section>
+
+<!-- ⭐ DELIVERY ANIMATION -->
+<section class="delivery-section">
+  <h2>Your Food is on the Way!</h2>
+  <img src="images/delivery.gif" class="delivery-img">
+</section>
+
+<footer>
+  <p>© 2025 The Hazelnut Factory | Designed with ❤️</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

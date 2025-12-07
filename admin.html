@@ -1,0 +1,38 @@
+
+<h1 style="text-align:center;margin:25px;">All Orders</h1>
+
+<table border="1" width="100%" cellpadding="10">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Phone</th>
+      <th>Address</th>
+      <th>Items</th>
+      <th>Total</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody id="orders"></tbody>
+</table>
+
+<script>
+fetch("http://localhost:5001/orders")
+
+  .then(res => res.json())
+  .then(data => {
+    let html = "";
+    data.forEach(o => {
+      html += `
+        <tr>
+          <td>${o.name}</td>
+          <td>${o.phone}</td>
+          <td>${o.address}</td>
+          <td>${o.items.map(i => i.name).join(", ")}</td>
+          <td>₹${o.total}</td>
+          <td>${new Date(o.date).toLocaleString()}</td>
+        </tr>
+      `;
+    });
+    document.getElementById("orders").innerHTML = html;
+  });
+</script>
